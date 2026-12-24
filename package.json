@@ -1,0 +1,52 @@
+{
+  "name": "dsh-quick-publish",
+  "version": "1.0.0",
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "description": "A DSH skill for opt-in publishing of plugins, skills and MCP servers, with offline checks, archive comparison and catalog drafts.",
+  "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.4",
+    "node": ">=22.19.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "SKILL.md",
+    "scripts",
+    "references",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "author": "yuchangcq",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuchangcq/dsh-quick-publish.git"
+  },
+  "homepage": "https://github.com/yuchangcq/dsh-quick-publish#readme",
+  "bugs": {
+    "url": "https://github.com/yuchangcq/dsh-quick-publish/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-skill",
+    "publishing",
+    "release"
+  ]
+}

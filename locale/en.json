@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH quick publish",
+    "description": "Adds the dsh-quick-publish skill and asks once about publication when delivering a new tested plugin, skill or MCP server. No watcher or automatic uploads. Disabling removes both contributions."
+  }
+}

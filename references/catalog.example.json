@@ -1,0 +1,17 @@
+{
+  "repo": "example/dsh-demo",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "public": false,
+  "dshBundle": false,
+  "tested": false,
+  "hasTopic": false,
+  "rulesReviewed": false,
+  "category": "workflow",
+  "en": "Displays scheduled tasks in the sidebar.",
+  "zh": "在侧栏展示定时任务。",
+  "status": {
+    "awesome": "unknown",
+    "store1024": "unknown",
+    "dshso": "unknown"
+  }
+}

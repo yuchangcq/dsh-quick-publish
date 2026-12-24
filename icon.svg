@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs><linearGradient id="qp-ink" x1="9" y1="6" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#43ADBB"/><stop offset="1" stop-color="#3963D9"/></linearGradient></defs>
+  <g stroke="url(#qp-ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+    <path d="M18 21V7m-6 6 6-6 6 6"/>
+    <path d="M8 19v5.5A3.5 3.5 0 0 0 11.5 28h13a3.5 3.5 0 0 0 3.5-3.5V19"/>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-quick-publish-skill
+      name: 'dsh-quick-publish'
+      config: {}
