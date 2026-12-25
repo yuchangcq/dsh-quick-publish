@@ -1,11 +1,11 @@
 {
   "name": "dsh-quick-publish",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "description": "A DSH skill for opt-in publishing of plugins, skills and MCP servers, with offline checks, archive comparison and catalog drafts.",
   "type": "module",
   "engines": {
-    "dsh": "^0.3.0-rc.4",
+    "dsh": "^0.4.0-alpha.1",
     "node": ">=22.19.0"
   },
   "exports": {

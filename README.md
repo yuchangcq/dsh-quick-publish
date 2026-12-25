@@ -6,21 +6,19 @@ A permission-aware publishing skill for DeepSeek Harness. It checks local files,
 
 ## 安装方式
 
-适用支持 Skills 和 System Prompt 服务的 DSH（声明 `^0.3.0-rc.4`，测试基线 `0.3.0-rc.4`），命令行辅助工具需要 Node.js 22.19 或更高版本。无第三方运行依赖或安装脚本。选择一种方式安装：
+适用支持 Skills 和 System Prompt 服务的 DSH（声明 `^0.4.0-alpha.1`，测试基线 `0.4.0-alpha.1`），命令行辅助工具需要 Node.js 22.19 或更高版本。无第三方运行依赖或安装脚本。推荐从 npm 安装固定版本：
 
 ```powershell
-# 固定版本的 GitHub Release 安装包
-dsh plugin --profile web add https://github.com/yuchangcq/dsh-quick-publish/releases/download/v1.0.0/dsh-quick-publish-1.0.0.tgz
-
-# 或使用对应版本的源码（无需构建）
-dsh plugin --profile web add github:yuchangcq/dsh-quick-publish#v1.0.0
+dsh plugin --profile web add dsh-quick-publish@1.0.1
 ```
 
-若 [npm](https://www.npmjs.com/package/dsh-quick-publish) 已提供相同版本，可运行 `dsh plugin --profile web add dsh-quick-publish@1.0.0`。本地已下载安装包时使用：
+如果 npm 不可达，可到 [GitHub Release](https://github.com/yuchangcq/dsh-quick-publish/releases/tag/v1.0.1) 下载同版本的 `.tgz`（或从 `github:yuchangcq/dsh-quick-publish#v1.0.1` 安装），再使用本地文件：
 
 ```powershell
-dsh plugin --profile web add ./dsh-quick-publish-1.0.0.tgz
+dsh plugin --profile web add ./dsh-quick-publish-1.0.1.tgz
 ```
+
+不同网络及目录站的访问情况可能不同；公开入口不承诺中国全部运营商或所有海外网络均可无代理访问。
 
 将 `web` 替换为实际的 profile。也可以通过插件管理器添加已解压的本地包目录。不要同时启用同名本地开发版。停用此插件会撤销技能和交付提示。
 
@@ -55,6 +53,7 @@ Host 入口只读取随包技能正文并在本机注册技能和一条常驻提
 - [技能正文](SKILL.md) · [打包验收](references/artifacts.md) · [发布流程](references/publish.md) · [市场指南](references/markets.md)
 - [离线助手](scripts/quick-publish.mjs)：Node 22+，无第三方依赖。`node scripts/quick-publish.mjs check <项目目录> auto`，可附 npm pack 的 JSON 清单；`catalog <候选信息.json>` 仅生成草稿；`hash <文件.tgz> [第二个文件.tgz]` 计算或比对制品。退出 2 为 STOP、3 为仍有待人工签核的关键项、0 仅代表未识别到阻断；所有非零均应复核。
 - 本目录运行 `npm test` 仅用临时样例；`npm pack --dry-run --ignore-scripts --json` 验证发行清单。技能及提示通过 DSH 的 skills 和 systemPrompt 服务注册，不发网络请求。
+- 已验证的宿主版本为 DSH 0.4.0-alpha.1；兼容性测试在隔离上下文加载真实 Skill Registry 与 System Prompt 服务，并检查卸载清理。安装后仍需按宿主提示重组或重启 profile。
 - 使用 DSH 插件管理器添加这个本地目录。在已安装插件里停用“DSH 插件快速上架”可同时停用技能和交付提示。安装为本地链接时不要移动或删除目录；其他项目的同名技能可能优先。
 
 ## 许可证

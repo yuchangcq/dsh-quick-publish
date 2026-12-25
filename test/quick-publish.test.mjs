@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const meta = {name:'dsh-demo',version:'1.0.0',license:'MIT',repository:'https://github.com/acme/dsh-demo',
-  engines:{dsh:'^0.3.0-rc.4'},exports:{'.':'./index.js','./client':'./client.js','./icon':'./icon.svg'},
+  engines:{dsh:'^0.4.0-alpha.1'},exports:{'.':'./index.js','./client':'./client.js','./icon':'./icon.svg'},
   dsh:{bundle:{patch:'./cordis.patch.yml'},client:{platform:'web'}}}
 const base = {'README.md':'Install with `dsh plugin --profile web add dsh-demo`.','LICENSE':'MIT License'}
 const plugin={...base,'package.json':JSON.stringify(meta),'cordis.patch.yml':'- insert:\n    - id: dsh-demo\n      name: dsh-demo\n',
@@ -118,6 +118,14 @@ test('host contributes exactly one accessible skill and a narrow opt-in reminder
   assert.equal(p.complete,undefined);assert.equal(p.interpolate,false);assert.ok(p.text.includes('未明确同意对象与渠道不得上传或投稿'));assert.ok(p.text.includes('已拒绝'))
   for (const f of ['references/artifacts.md','references/publish.md','references/markets.md','references/catalog.example.json','scripts/quick-publish.mjs']) assert.ok(existsSync(join(s.resourceBase.path,f)))
   for (const locale of ['en','zh']) assert.ok(JSON.parse(readFileSync(join(s.resourceBase.path,'locale/'+locale+'.json'),'utf8')).meta.title)
+})
+test('manifest targets the verified DSH baseline without changing its bundle entry points',()=>{
+  const manifest=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'))
+  assert.equal(manifest.engines.dsh,'^0.4.0-alpha.1')
+  assert.equal(manifest.type,'module');assert.equal(manifest.dsh.bundle.patch,'./cordis.patch.yml')
+  assert.equal(manifest.exports['.'],'./index.js');assert.equal(manifest.exports['./icon'],'./icon.svg')
+  assert.equal(manifest.exports['./locale/*.json'],'./locale/*.json')
+  for(const f of ['index.js','cordis.patch.yml','SKILL.md','icon.svg','README.md','locale/en.json','locale/zh.json']) assert.ok(existsSync(new URL('../'+f,import.meta.url)),f)
 })
 test('CLI exit codes distinguish review from stop and never imply permission',t=>{
   const cli=fileURLToPath(new URL('../scripts/quick-publish.mjs',import.meta.url))
